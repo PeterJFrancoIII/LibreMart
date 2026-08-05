@@ -1,0 +1,2 @@
+# Local registry has no third-party deps (stdlib only).
+# Keep this file for future optional packages — do not add paid SDKs.

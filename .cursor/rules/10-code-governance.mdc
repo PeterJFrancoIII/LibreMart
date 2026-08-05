@@ -1,0 +1,18 @@
+---
+description: Code governance for all source changes.
+globs:
+  - "web/**"
+  - "registry/**"
+  - "tests/**"
+alwaysApply: false
+---
+
+# Code governance
+
+- Keep changes scoped to the assigned task.
+- Use existing architecture patterns before creating new ones.
+- Vanilla HTML/CSS/JS unless an ADR approves a framework.
+- Do not introduce new dependencies without justification and an ADR if architectural.
+- Do not create dumping grounds: `utils.js`, `helpers.js`, `misc.js`, `temp.js`, `final.js`, `new.js`.
+- Add or update tests for changed registry/sort behavior.
+- Listing descriptions must be rendered as text (no unsanitized HTML).

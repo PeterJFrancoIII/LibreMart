@@ -1,0 +1,171 @@
+:root {
+  --bg: #f3efe6;
+  --bg-deep: #e4ddd0;
+  --ink: #14201a;
+  --muted: #4a5a50;
+  --brand: #1a3a2a;
+  --accent: #c45c26;
+  --card: #faf7f0;
+  --line: #cfc6b6;
+  --ok: #2f6b4f;
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-body: "Avenir Next", "Segoe UI", "Helvetica Neue", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  min-height: 100vh;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background:
+    radial-gradient(1200px 600px at 10% -10%, #dfe8df 0%, transparent 55%),
+    radial-gradient(900px 500px at 100% 0%, #ead9c8 0%, transparent 50%),
+    var(--bg);
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 85%, white);
+  backdrop-filter: blur(8px);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  font-weight: 700;
+  color: var(--brand);
+  text-decoration: none;
+  letter-spacing: -0.02em;
+}
+
+.nav { display: flex; gap: 1rem; }
+.nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 600;
+}
+.nav a:hover { color: var(--brand); }
+
+.app { max-width: 1100px; margin: 0 auto; padding: 1.25rem; }
+
+.hero {
+  padding: 2.5rem 0 1.5rem;
+  animation: rise 0.6s ease-out;
+}
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  line-height: 1.1;
+  margin: 0 0 0.6rem;
+  color: var(--brand);
+}
+.hero p {
+  margin: 0;
+  max-width: 36rem;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.toolbar {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1.25rem 0;
+  padding: 1rem;
+  background: var(--bg-deep);
+  border: 1px solid var(--line);
+  animation: rise 0.7s ease-out;
+}
+.toolbar-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: end;
+}
+label { display: grid; gap: 0.25rem; font-size: 0.8rem; color: var(--muted); }
+input, select, textarea, button {
+  font: inherit;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+}
+button, .btn {
+  background: var(--brand);
+  color: #f7f3ea;
+  border: none;
+  cursor: pointer;
+  font-weight: 650;
+}
+button.secondary { background: transparent; color: var(--brand); border: 1px solid var(--brand); }
+button.accent { background: var(--accent); }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1rem;
+}
+.listing {
+  background: var(--card);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  animation: rise 0.5s ease-out;
+}
+.listing .thumb {
+  aspect-ratio: 1;
+  background: repeating-linear-gradient(
+    -45deg,
+    #d9d2c4,
+    #d9d2c4 8px,
+    #cfc6b6 8px,
+    #cfc6b6 16px
+  );
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-align: center;
+  padding: 0.5rem;
+}
+.listing .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.listing .meta { padding: 0.7rem; }
+.listing .price { font-weight: 750; color: var(--brand); }
+.listing .title { margin: 0.2rem 0; font-size: 0.95rem; }
+.listing .sub { color: var(--muted); font-size: 0.8rem; }
+
+.panel {
+  max-width: 560px;
+  display: grid;
+  gap: 0.85rem;
+  padding: 1rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+.panel h2 { margin: 0; font-family: var(--font-display); color: var(--brand); }
+.hint { color: var(--muted); font-size: 0.9rem; }
+.ok { color: var(--ok); font-size: 0.9rem; }
+.err { color: #8b1e1e; font-size: 0.9rem; }
+
+.foot {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 640px) {
+  .topbar { flex-direction: column; align-items: flex-start; }
+}

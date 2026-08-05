@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://libremart.local/schemas/sort-filter.json",
+  "title": "LibreMartSortFilter",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "sort": {
+      "type": "string",
+      "enum": [
+        "newest",
+        "oldest",
+        "price_asc",
+        "price_desc",
+        "distance_asc",
+        "condition_best",
+        "ending_soon"
+      ],
+      "default": "newest"
+    },
+    "filters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "q": { "type": "string" },
+        "category": { "type": "string" },
+        "condition": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["new", "like_new", "good", "fair", "for_parts"]
+          }
+        },
+        "priceMinCents": { "type": "integer", "minimum": 0 },
+        "priceMaxCents": { "type": "integer", "minimum": 0 },
+        "radiusKm": { "type": "number", "minimum": 0 },
+        "originLat": { "type": "number" },
+        "originLon": { "type": "number" },
+        "freeLocalPickup": { "type": "boolean" },
+        "sellerVerified": { "type": "boolean" },
+        "tags": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+---
+description: Architecture boundaries for LibreMart.
+globs:
+  - "web/**"
+  - "registry/**"
+alwaysApply: false
+---
+
+# Architecture boundaries
+
+- Do: store media in IndexedDB (image vault) keyed by SHA-256.
+- Do: publish only `imageHashes` to the registry.
+- Do: implement sort/filter per `docs/contracts/sort-filter.schema.json`.
+- Never: POST image bytes, data URLs, or multipart media to the registry.
+- Never: add Netlify Blobs / S3 for listing photos without a new ADR + human approval.
+- Never: add React/Vue/Svelte without ADR-0002 supersession.
+- Verify: sample registry JSON contains hashes, not blobs.

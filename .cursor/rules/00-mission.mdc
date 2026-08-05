@@ -1,0 +1,15 @@
+---
+description: Always apply mission alignment rules for this repository.
+alwaysApply: true
+---
+
+# Mission alignment
+
+- Read `MISSION.md` before planning major changes.
+- Restate the current objective before editing.
+- Respect non-goals.
+- Prefer the smallest coherent slice.
+- Registry = descriptions + content hashes only. Never store image/video bytes centrally.
+- If a change requires new architecture, create or update an ADR before implementation.
+- Do not touch auth, payments, donations custody, permissions, secrets, production infrastructure, customer data, or migrations without explicit approval.
+- Incoming SOL 5.6 work starts at `docs/handoffs/SOL56-INFLOW.md`.

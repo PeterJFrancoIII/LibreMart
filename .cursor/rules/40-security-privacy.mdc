@@ -1,0 +1,15 @@
+---
+description: Security and privacy for listings and identity.
+globs:
+  - "web/**"
+  - "registry/**"
+alwaysApply: false
+---
+
+# Security and privacy
+
+- No secrets in git. OAuth credentials only via env (when approved).
+- Treat listing fields as untrusted text.
+- Social proofs are existence signals, not authorization to act as the platform.
+- Donations: external links only; no card data collection in-app.
+- Reject registry payloads with media byte fields.

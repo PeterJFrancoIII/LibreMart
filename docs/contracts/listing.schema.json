@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://libremart.local/schemas/listing.json",
+  "title": "LibreMartListing",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "title",
+    "description",
+    "priceCents",
+    "currency",
+    "category",
+    "condition",
+    "location",
+    "imageHashes",
+    "createdAt",
+    "updatedAt",
+    "seller"
+  ],
+  "properties": {
+    "id": { "type": "string", "minLength": 8 },
+    "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+    "description": { "type": "string", "maxLength": 10000 },
+    "priceCents": { "type": "integer", "minimum": 0 },
+    "currency": { "type": "string", "minLength": 3, "maxLength": 3 },
+    "category": { "type": "string" },
+    "condition": {
+      "type": "string",
+      "enum": ["new", "like_new", "good", "fair", "for_parts"]
+    },
+    "location": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label"],
+      "properties": {
+        "label": { "type": "string" },
+        "lat": { "type": ["number", "null"] },
+        "lon": { "type": ["number", "null"] }
+      }
+    },
+    "imageHashes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{64}$"
+      },
+      "maxItems": 24
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string", "maxLength": 40 },
+      "maxItems": 20
+    },
+    "freeLocalPickup": { "type": "boolean" },
+    "expiresAt": { "type": ["string", "null"], "format": "date-time" },
+    "createdAt": { "type": "string", "format": "date-time" },
+    "updatedAt": { "type": "string", "format": "date-time" },
+    "seller": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "displayName"],
+      "properties": {
+        "id": { "type": "string" },
+        "displayName": { "type": "string" },
+        "socialProofs": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/socialProof" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "socialProof": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["provider", "handle", "proofType"],
+      "properties": {
+        "provider": {
+          "type": "string",
+          "enum": ["facebook", "instagram", "tiktok", "x", "other"]
+        },
+        "handle": { "type": "string" },
+        "proofType": {
+          "type": "string",
+          "enum": ["stub", "oauth", "challenge_post"]
+        },
+        "proofRef": { "type": "string" },
+        "verifiedAt": { "type": ["string", "null"], "format": "date-time" }
+      }
+    }
+  },
+  "not": {
+    "anyOf": [
+      { "required": ["images"] },
+      { "required": ["imageData"] },
+      { "required": ["photos"] },
+      { "required": ["media"] },
+      { "required": ["base64"] }
+    ]
+  }
+}

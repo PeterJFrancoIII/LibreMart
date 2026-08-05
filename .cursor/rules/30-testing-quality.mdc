@@ -1,0 +1,15 @@
+---
+description: Testing and quality gates.
+globs:
+  - "web/**"
+  - "registry/**"
+  - "tests/**"
+alwaysApply: false
+---
+
+# Testing and quality
+
+- State verification commands before editing.
+- Run `python3 -m unittest discover -s tests -p 'test_*.py'` for registry/schema guards.
+- Do not claim success without command output or a clearly stated blocker.
+- For bug fixes, add a regression test when practical.
