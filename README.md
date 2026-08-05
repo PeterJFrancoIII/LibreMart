@@ -39,6 +39,8 @@ Without the registry, the app still runs using sample + localStorage fallback.
 python3 -m unittest discover -s tests -p 'test_*.py'
 ```
 
+GitHub Actions template (copy into `.github/workflows/ci.yml` when your token has `workflow` scope): `docs/ci/github-actions.ci.yml`
+
 ## Deploy ($0 path)
 
 ```bash
